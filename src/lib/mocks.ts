@@ -217,13 +217,32 @@ export const PROJECTS: Project[] = [
         name: "Grupo Broda website",
         category: "work",
         context: "Grupo Broda",
-        description: "Redesign of the corporate website of Grupo Broda, focused on performance and scalability.",
-        technologies: [TECHNOLOGIES.NEXTJS, TECHNOLOGIES.TYPESCRIPT, TECHNOLOGIES.TAILWINDCSS, TECHNOLOGIES.FRAMER],
+        description: "Redesign of the corporate website of Grupo Broda, with an interactive globe, animated page transitions and a focus on performance and scalability.",
+        technologies: [TECHNOLOGIES.NEXTJS, TECHNOLOGIES.REACTJS, TECHNOLOGIES.TYPESCRIPT, TECHNOLOGIES.TAILWINDCSS, TECHNOLOGIES.FRAMER, TECHNOLOGIES.VERCEL],
         imageUrl: "/projects/grupo-broda-website.jpg",
         websiteUrl: "https://grupobroda.com/",
         blocks: [
-            { text: "A complete redesign of the corporate website of Grupo Broda, built with Next.js, React and Tailwind CSS, with performance and scalability as the main goals.", image: { src: "/images/grupo-broda-website/industries.jpg", alt: "Industries section of the Grupo Broda website" } },
-            { text: "Sections reveal as you scroll through animations and visibility detection, and a logo slider showcases the brands of the group.", image: { src: "/images/grupo-broda-website/partners.jpg", alt: "Logo slider with the brands of the group above the industries section" } },
+            { text: "A complete redesign of the corporate website of Grupo Broda, built with Next.js, React and Tailwind CSS. It opens with a full-screen photo of Mendoza, the city where the group was born, and a slider with the brands of the group right below it. Performance and scalability were the main goals.", image: { src: "/images/grupo-broda-website/partners.jpg", alt: "Hero of the Grupo Broda website with the logo slider of the brands of the group" } },
+            {
+                title: "Industries",
+                text: "Each business unit of the group (hospitality, facility management, financial services, retail, real estate, company builder, food and media) has its own card on the home and its own page. Opening one does not reload anything: the card grows until it fills the screen and becomes the header of the industry page, with a skeleton shown while the content loads and a link to the next industry at the bottom.",
+                image: { src: "/images/grupo-broda-website/industries.jpg", alt: "Industries section of the Grupo Broda website with a card for each business unit" },
+            },
+            {
+                title: "An interactive globe",
+                text: "As you scroll, a globe drawn on a canvas by hand, with no 3D library, starts right over Mendoza and moves away until the whole planet is visible. The land is made of dots that appear in levels as you get closer, so the ones already on screen never move, and the markers of the places of the group and of the Malvinas islands stay visible at every zoom level.",
+                image: { src: "/images/grupo-broda-website/mundo.jpg", alt: "Globe centered on South America with Mendoza highlighted" },
+            },
+            {
+                title: "About the group",
+                text: "The home has a block about the company whose photo grows into the background of the About us page, which tells the story of the group with a timeline of its history, the triple impact approach (economic, social and environmental) and the team.",
+                image: { src: "/images/grupo-broda-website/nosotros.jpg", alt: "About us block with the photo of the offices of Grupo Broda" },
+            },
+            {
+                title: "Details",
+                text: "Sections reveal as you scroll through animations and visibility detection, the pages adapt to phones, including their real screen height, and the transitions between pages were optimized so they stay smooth on lower-end devices.",
+                image: { src: "/images/grupo-broda-website/industria.jpg", alt: "Retail industry page with the next industry card at the bottom" },
+            },
         ],
     },
     {
@@ -253,15 +272,15 @@ export const PROJECTS: Project[] = [
         repositoryUrl: "https://github.com/juanigarciadev/BlossomUI",
         blocks: [
             {
-                text: "BlossomUI is a free and open source library of React components written in TypeScript and styled with Tailwind CSS. It is not an npm package: every component is a single file with typed props that you copy into your project and own. There are 21 components, from buttons, forms and modals to toasts, pagination and steppers. This project seeks to help anyone who wants to follow a design scheme without breaking their head too much (because someone has already broken it before). Its use is completely free and non-profit.",
-                image: { src: "/images/blossomui/componentes.jpg", alt: "Components gallery of BlossomUI with previews of accordion, alerts, avatar, badges, banner and breadcrumb" },
+                text: "BlossomUI is a free and open source library of React components written in TypeScript and styled with Tailwind CSS. It is not an npm package: every component is a single file with typed props that you copy into your project and own. There are more than 60 components, from buttons, forms and modals to date pickers, command palettes, sidebars, trees and charts. This project seeks to help anyone who wants to follow a design scheme without breaking their head too much (because someone has already broken it before). Its use is completely free and non-profit.",
+                image: { src: "/images/blossomui/componentes.jpg", alt: "Components gallery of BlossomUI with previews of accordion, alert dialog, alerts, avatar, badges and banner" },
             },
             {
                 title: "Version 2: rewritten in TypeScript",
-                text: "The first version, from 2023, was a collection of snippets to copy. Version 2.0.0 turned it into a React library written in TypeScript:",
+                text: "The first version, from 2023, was a collection of snippets to copy. Version 2.0.0 turned it into a React library written in TypeScript, and 2.2.0 grew it from 21 to more than 60 components:",
                 bullets: [
                     "Every component is a single file with typed props, and the ones that manage state use React hooks.",
-                    "New components: Modal, Forms (Input, Textarea, Select, MultiSelect, Checkbox, Radio, RadioGroup and Switch), Footer, Pagination, Stepper and Timeline.",
+                    "New components: Modal, Forms (Input, Textarea, Select, MultiSelect, Checkbox, Radio, RadioGroup and Switch), Footer, Pagination, Stepper and Timeline. Version 2.2.0 added twenty-one more, such as OTP input, Combobox, Calendar, Color picker, Sidebar, Menubar, Tree, Resizable panels and Context menu.",
                     "Interactive components: dismissible Alert, Banner and Badge, a clickable Rating, Toasts managed with a useToasts hook, a Pricing billing toggle and loading buttons.",
                     "Select, MultiSelect, Checkbox and Radio are custom, so no native form controls are used.",
                     "One component with props instead of one export per variant: a Button takes a color and a rounded prop instead of needing a separate RedButtonRounded.",
@@ -270,17 +289,23 @@ export const PROJECTS: Project[] = [
             },
             {
                 title: "Documentation that teaches",
-                text: "Every component page explains how to copy the file, how to import it and lists its props, generated from the TypeScript types. The usage code is generated from the live examples, so the code you copy is the code you see.",
+                text: "Every component page explains how to copy the file, how to import it and lists its props, generated from the TypeScript types. The usage code is generated from the live examples, so the code you copy is the code you see. The index of the documentation sits at the left and a fixed table of contents at the right highlights the section you are reading.",
                 image: { src: "/images/blossomui/formularios.jpg", alt: "Forms documentation with the component code and a live input example" },
             },
             {
                 title: "Easy to find, for people and for machines",
                 text: "A search opens with Ctrl + K to jump to any page, and the theme you choose is remembered. For search engines and AI assistants the site publishes llms.txt, llms-full.txt, a sitemap and structured data.",
-                image: { src: "/images/blossomui/buscador.jpg", alt: "Search dialog opened with Ctrl + K listing the documentation pages" },
+                image: { src: "/images/blossomui/buscador.jpg", alt: "Search dialog opened with Ctrl + K filtering the documentation pages" },
             },
             {
-                title: "Dark mode and customization",
-                text: "Dark mode is included in every component and works with Tailwind's class strategy. Since components are plain Tailwind classes, colors, sizes and spacing are edited directly in the file, and the colors page lists the full Tailwind palette with its hex values.",
+                title: "Charts without dependencies",
+                text: "The charts are plain SVG and HTML, with no charting library: bar, line, area (also stacked), donut, pie, radar, gauge with color thresholds, heatmap and sparklines, with hover values and a text summary for screen readers.",
+                image: { src: "/images/blossomui/charts.jpg", alt: "Charts documentation with a bar chart" },
+            },
+            {
+                title: "Dark mode and your brand color",
+                text: "Dark mode is included in every component and works with Tailwind's class strategy, without a white flash when a page loads. One CSS variable changes the accent color of every component at once, and every text has a labels prop so the library can be translated. Since components are plain Tailwind classes, sizes and spacing are edited directly in the file.",
+                image: { src: "/images/blossomui/brand.jpg", alt: "Brand color page where the accent of the components changes live" },
             },
             {
                 title: "Why I built it",
@@ -288,7 +313,7 @@ export const PROJECTS: Project[] = [
             },
             {
                 text: "Being open source, anyone can review it and submit their PRs to add, improve or correct any element, and a changelog tracks every notable change since the first release.",
-                image: { src: "/images/blossomui/changelog.jpg", alt: "Changelog page listing the changes of version 2.1.0" },
+                image: { src: "/images/blossomui/changelog.jpg", alt: "Changelog page listing the changes of version 2.2.0" },
             },
         ],
     },

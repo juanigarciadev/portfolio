@@ -41,7 +41,7 @@ const Information = () => {
                     <div className="grid grid-rows-2 gap-4 md:flex md:flex-col">
                         <SpotlightCard>
                             <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden rounded-[inherit]">
-                                <div className="absolute inset-0 bg-[url('https://res.cloudinary.com/diruiumfk/image/upload/v1732063669/components_d52jfz.png')] bg-contain bg-no-repeat bg-[bottom_-5rem_right_-10rem] opacity-50 transition-opacity duration-300 group-hover/spot:opacity-80" />
+                                <div className="absolute inset-0 bg-[url('/images/blossomui/componentes.jpg')] bg-contain bg-no-repeat bg-[bottom_-5rem_right_-10rem] opacity-50 transition-opacity duration-300 group-hover/spot:opacity-80" />
                             </div>
                             <div className="relative z-10 flex h-full flex-col justify-between gap-6 p-8 md:p-6">
                                 <div className="flex flex-col gap-3">
