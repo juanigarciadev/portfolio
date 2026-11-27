@@ -123,6 +123,7 @@ export const TECHNOLOGIES = {
     DNDKIT: { name: "dnd-kit" },
     FRAMER: { name: "Framer Motion", icon: Framer },
     SWIPER: { name: "Swiper", icon: Swiper },
+    SQLITE: { name: "SQLite" },
 } satisfies Record<string, Technology>;
 
 export const PROJECTS: Project[] = [
@@ -260,6 +261,50 @@ export const PROJECTS: Project[] = [
         ],
     },
     // --- Personal ---
+    {
+        slug: "miutn",
+        name: "MiUTN",
+        category: "personal",
+        context: "Personal project",
+        description: "Tools for students of UTN Facultad Regional Mendoza: curriculum and prerequisites, class schedules, classrooms, academic calendar, a semester planner and anonymous reviews. Independent project, not an official university site.",
+        technologies: [TECHNOLOGIES.NEXTJS, TECHNOLOGIES.REACTJS, TECHNOLOGIES.TYPESCRIPT, TECHNOLOGIES.TAILWINDCSS, TECHNOLOGIES.SQLITE, TECHNOLOGIES.DOCKER],
+        imageUrl: "/images/miutn/home.jpg",
+        blocks: [
+            {
+                text: "MiUTN gathers in one place what a student needs to get through their degree, and works without an account. It covers five engineering programs (Information Systems, Electronics, Civil, Electromechanical and Chemical) with data taken from the public pages of the university: curricula, class schedules, classroom bookings and the academic calendar.",
+            },
+            {
+                title: "Where you are in your degree",
+                text: "You mark each subject as taking, pending final exam or passed, and the app works out your progress, your average, what you can enroll in next and an estimate of when you would graduate. The progress can be exported, imported or loaded from the university system. The screenshots use made-up data.",
+                image: { src: "/images/miutn/cursada.jpg", alt: "MiUTN progress screen with the percentage of the degree passed, the average and a graduation estimate" },
+            },
+            {
+                title: "A home for your week",
+                text: "Your space shows today's classes with their classroom, your progress and the next dates that matter to you, such as the exam sessions for the finals you still owe.",
+                image: { src: "/images/miutn/espacio.jpg", alt: "MiUTN home of the student space with progress and upcoming exam dates" },
+            },
+            {
+                title: "Prerequisites as a map",
+                text: "The curriculum can be read as a table or as a map: pick a subject to see what it needs and what it unlocks. It colors the subjects by your status and highlights the longest chain of prerequisites you have left, which is the minimum number of terms you still need.",
+                image: { src: "/images/miutn/mapa.jpg", alt: "Prerequisite map of Information Systems Engineering with subjects colored by status" },
+            },
+            {
+                title: "Academic calendar",
+                text: "Enrollment periods, term dates and exam sessions, month by month, read from the public calendar and cached on the server.",
+                image: { src: "/images/miutn/calendario.jpg", alt: "Academic calendar of MiUTN with enrollment dates and exam sessions" },
+            },
+            {
+                title: "Privacy and moderation",
+                text: "Progress stays in the browser unless you choose to save it to an account. Writing a review needs a verified institutional email, but reviews are always anonymous:",
+                bullets: [
+                    "Only a salted hash of the account is stored next to a review, never the email or the IP address.",
+                    "Comments about teachers are published only after a person approves them, with automatic filters before that.",
+                    "A review reported by three different people is hidden until it is checked.",
+                    "Sign in with Google or with email and password, plus a job board where students apply to moderated offers.",
+                ],
+            },
+        ],
+    },
     {
         slug: "BlossomUI",
         name: "BlossomUI",
