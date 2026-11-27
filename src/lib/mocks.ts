@@ -124,6 +124,7 @@ export const TECHNOLOGIES = {
     FRAMER: { name: "Framer Motion", icon: Framer },
     SWIPER: { name: "Swiper", icon: Swiper },
     SQLITE: { name: "SQLite" },
+    FFMPEG: { name: "FFmpeg (WebAssembly)" },
 } satisfies Record<string, Technology>;
 
 export const PROJECTS: Project[] = [
@@ -301,6 +302,51 @@ export const PROJECTS: Project[] = [
                     "Comments about teachers are published only after a person approves them, with automatic filters before that.",
                     "A review reported by three different people is hidden until it is checked.",
                     "Sign in with Google or with email and password, plus a job board where students apply to moderated offers.",
+                ],
+            },
+        ],
+    },
+    {
+        slug: "stickit",
+        name: "StickIt",
+        category: "personal",
+        context: "Personal project",
+        description: "Free and open source sticker maker for WhatsApp: turn photos, GIFs and videos into stickers, with or without sound. Everything is processed in the browser, so no file is ever uploaded.",
+        technologies: [TECHNOLOGIES.REACTJS, TECHNOLOGIES.TYPESCRIPT, TECHNOLOGIES.VITE, TECHNOLOGIES.TAILWINDCSS, TECHNOLOGIES.FFMPEG, TECHNOLOGIES.VERCEL],
+        imageUrl: "/images/stickit/home.jpg",
+        websiteUrl: "https://stickit-alpha.vercel.app/",
+        repositoryUrl: "https://github.com/juanigarciadev/stickit",
+        blocks: [
+            {
+                text: "StickIt started as a quick page to try WhatsApp sound stickers, which are still in beta, and grew into a sticker editor. It prepares the files and WhatsApp turns them into the sticker. The interface is in Spanish and English, and it is built with my own component library, [BlossomUI](https://blossomui.vercel.app/).",
+            },
+            {
+                title: "The editor",
+                text: "Move, zoom and rotate the image, add text and emojis and drag them around, and trim the clip over its waveform. Sound can come from the video itself, from a file or from the microphone.",
+                image: { src: "/images/stickit/editor.jpg", alt: "StickIt editor with a drawn frog, text, emojis and the audio trim bar" },
+            },
+            {
+                title: "Backgrounds and a precise eraser",
+                text: "White, black or transparent backgrounds, color removal, a sticker outline and an eraser. The preview opens full screen, with its own tools and a view zoom for finer strokes.",
+                image: { src: "/images/stickit/fullscreen.jpg", alt: "Full screen preview of StickIt with the eraser, move and view tools" },
+            },
+            {
+                title: "Long clips become several stickers",
+                text: "Videos and audio of up to 60 seconds are split into several stickers that appear as soon as each one is ready, with their own player and a download of everything as a ZIP.",
+                image: { src: "/images/stickit/results.jpg", alt: "Three generated stickers with their players and download buttons" },
+            },
+            {
+                title: "Made for phones too",
+                text: "The layout, the menu and the full screen editor were adjusted to phones, including the safe areas around the browser bars.",
+                image: { src: "/images/stickit/mobile.jpg", alt: "StickIt on a phone: the home page and the full screen editor" },
+            },
+            {
+                title: "Video processing in the browser",
+                text: "There is no backend, which shaped most of the technical decisions:",
+                bullets: [
+                    "MP4 files are encoded with ffmpeg compiled to WebAssembly, loaded only when it is first needed.",
+                    "Transparent video uses the encoders of the browser, because the WebAssembly build of ffmpeg crashes when encoding an alpha channel.",
+                    "It is published under the GPL, as required by ffmpeg, with the license notices generated at build time.",
                 ],
             },
         ],
