@@ -467,12 +467,12 @@ export const PROJECTS: Project[] = [
         description: "Formerly DevBoost, my first React app. Redesigned and rebranded as a demo programming academy in Spanish and English, with course enrollment, a student campus, printable certificates and a registrar's dashboard.",
         technologies: [TECHNOLOGIES.NEXTJS, TECHNOLOGIES.REACTJS, TECHNOLOGIES.TYPESCRIPT, TECHNOLOGIES.TAILWINDCSS, TECHNOLOGIES.VERCEL],
         imageUrl: "/images/codesprout/home.jpg",
-        websiteUrl: "https://codesprout-academy.vercel.app/",
+        websiteUrl: "https://codesprout-academy.vercel.app/en",
         repositoryUrl: "https://github.com/juanigarciadev/CodeSprout",
         blocks: [
             {
                 text: "CodeSprout is a demo programming academy: you browse the schools and courses, enroll, take the lessons and get a certificate. The institution, teachers, fees and certificates are fictional and nothing is charged.",
-                image: { src: "/images/codesprout/oferta.jpg", alt: "CodeSprout course catalog grouped by school, with search, filters, fees and available seats" },
+                image: { src: "/images/codesprout/catalog.jpg", alt: "CodeSprout course catalog grouped by school, with search, filters, fees and available seats" },
             },
             {
                 title: "From DevBoost to CodeSprout",
@@ -493,12 +493,12 @@ export const PROJECTS: Project[] = [
             {
                 title: "Certificates",
                 text: "Completing every lesson of a course gives a landscape certificate, with its honor medal and signatures, ready to print on a single page.",
-                image: { src: "/images/codesprout/certificado.jpg", alt: "Certificate of completion opened in the student campus" },
+                image: { src: "/images/codesprout/certificate.jpg", alt: "Certificate of completion opened in the student campus" },
             },
             {
                 title: "A registrar's office",
                 text: "The administrator sees revenue per month, enrollments per school and occupancy per course, edits fees and seats, searches, cancels and exports enrollments, and publishes announcements to the whole site.",
-                image: { src: "/images/codesprout/secretaria.jpg", alt: "Registrar dashboard with revenue, enrollment and occupancy charts" },
+                image: { src: "/images/codesprout/registrar.jpg", alt: "Registrar dashboard with revenue, enrollment and occupancy charts" },
             },
             { text: "Navigation is optimistic: the menu responds at once and the data screens show skeletons shaped like their content, with a simulated wait since there is no server. The project is open source." },
         ],
