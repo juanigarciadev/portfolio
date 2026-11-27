@@ -467,7 +467,7 @@ export const PROJECTS: Project[] = [
         description: "Formerly DevBoost, my first React app. Redesigned and rebranded as a demo programming academy in Spanish and English, with course enrollment, a student campus, printable certificates and a registrar's dashboard.",
         technologies: [TECHNOLOGIES.NEXTJS, TECHNOLOGIES.REACTJS, TECHNOLOGIES.TYPESCRIPT, TECHNOLOGIES.TAILWINDCSS, TECHNOLOGIES.VERCEL],
         imageUrl: "/images/codesprout/home.jpg",
-        websiteUrl: "https://devboost-shop.vercel.app/",
+        websiteUrl: "https://codesprout-academy.vercel.app/",
         repositoryUrl: "https://github.com/juanigarciadev/CodeSprout",
         blocks: [
             {
