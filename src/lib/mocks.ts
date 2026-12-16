@@ -22,6 +22,7 @@ import Clerk from "@/components/icons/Clerk";
 import Odoo from "@/components/icons/Odoo";
 import Framer from "@/components/icons/Framer";
 import Swiper from "@/components/icons/Swiper";
+import Rust from "@/components/icons/Rust";
 
 export type Technology = {
     name: string;
@@ -124,6 +125,10 @@ export const TECHNOLOGIES = {
     FRAMER: { name: "Framer Motion", icon: Framer },
     SWIPER: { name: "Swiper", icon: Swiper },
     SQLITE: { name: "SQLite" },
+    RUST: { name: "Rust", icon: Rust },
+    GPUI: { name: "GPUI" },
+    DIRECT3D: { name: "Direct3D 11" },
+    WIN32: { name: "Win32 API" },
     FFMPEG: { name: "FFmpeg (WebAssembly)" },
 } satisfies Record<string, Technology>;
 
@@ -262,6 +267,58 @@ export const PROJECTS: Project[] = [
         ],
     },
     // --- Personal ---
+    {
+        slug: "talis",
+        name: "Talis",
+        category: "personal",
+        context: "Personal project",
+        description: "A suite of small, fast and open source desktop programs written in Rust. The first one, Talis Files, is a file explorer that replaces Windows Explorer, with tabs, previews, instant search and a launcher.",
+        technologies: [TECHNOLOGIES.RUST, TECHNOLOGIES.GPUI, TECHNOLOGIES.DIRECT3D, TECHNOLOGIES.WIN32],
+        imageUrl: "/images/talis/home.jpg",
+        repositoryUrl: "https://github.com/juanigarciadev/talis",
+        blocks: [
+            {
+                text: "Talis Files is meant to replace Windows Explorer: it opens faster, uses less memory and looks after the details. The interface is drawn on the GPU with GPUI, follows one design system, and speaks English, or Spanish when Windows is in Spanish. You can [download the installer](https://github.com/juanigarciadev/talis/releases) from GitHub.",
+            },
+            {
+                title: "Everyday file work, without the waiting",
+                text: "Tabs, split view, favorites and drives, previews of images, PDF, Office documents, video and code, and ZIP, RAR, 7z and TAR archives that open like folders.",
+                bullets: [
+                    "Copy and move in the background with progress and cancel; nothing is overwritten without asking.",
+                    "Instant search across the whole computer, with its own in-memory index of file names.",
+                    "Git status, color tags, OneDrive state and image conversion from the context menu.",
+                ],
+                image: { src: "/images/talis/icons.jpg", alt: "Talis Files in icon view, with thumbnails of images and program icons" },
+            },
+            {
+                title: "Talis Launcher",
+                text: "A floating bar, opened with a global shortcut, to find programs and files from anywhere. It can also lock, sleep, restart or shut down the computer, and it lives next to the clock.",
+            },
+            {
+                title: "Made to be adjusted",
+                text: "The context menu, the toolbar and the keyboard shortcuts can be changed, and custom commands run your own programs with the selected files.",
+                image: { src: "/images/talis/settings.jpg", alt: "Settings screen of Talis Files with the context menu and toolbar editors" },
+            },
+            {
+                title: "Installing and updating",
+                text: "The program is its own installer, where you choose whether it becomes the default file explorer. It checks GitHub releases, verifies the SHA-256 of the download and updates itself.",
+                image: { src: "/images/talis/installer.jpg", alt: "Talis Files installer with its two options" },
+            },
+            {
+                title: "Performance",
+                text: "Measured on Windows 10 with a Ryzen 5 5600G, against Windows Explorer:",
+                bullets: [
+                    "Window visible in about 125 ms, against 260 to 280 ms.",
+                    "Ready to use in 217 ms, against 315 to 327 ms.",
+                    "Between 57 and 65 MB of memory, and an index of 1.3 million file names that answers in 5 to 45 ms.",
+                ],
+            },
+            {
+                title: "Why Talis",
+                text: "I really like stars. The first time I read \"Tauri\", while looking for projects made in Rust, I assumed it came from Alpha Centauri and loved the idea of keeping just a piece of a star's name. I have no idea whether Tauri knows that. Talis comes from Talitha, a star in Ursa Major.",
+            },
+        ],
+    },
     {
         slug: "miutn",
         name: "MiUTN",

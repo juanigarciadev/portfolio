@@ -6,7 +6,7 @@ import { SpotlightCard } from "../ui/SpotlightCard";
 import { SectionHeading } from "../ui/SectionHeading";
 import { TechIcon } from "./TechIcon";
 import { FadeIn } from "./FadeIn";
-import { PROJECTS, type Project } from "@/lib/mocks";
+import { PROJECTS, getProject, type Project } from "@/lib/mocks";
 import { cn } from "@/lib/utils";
 
 const GROUPS: { category: Project["category"]; title: string }[] = [
@@ -80,7 +80,11 @@ const FeaturedCard = ({ project }: { project: Project }) => (
     </SpotlightCard>
 );
 
+// Shown large above the groups, and left out of its group.
+const FEATURED = "talis";
+
 const Projects = () => {
+    const featured = getProject(FEATURED);
     return (
         <section className="container-page flex scroll-mt-24 flex-col gap-16 py-32 md:py-20" id="work">
             <FadeIn>
@@ -88,17 +92,14 @@ const Projects = () => {
                     My <span className="text-corporative">featured</span> projects
                 </SectionHeading>
             </FadeIn>
+            {featured && <FadeIn><FeaturedCard project={featured} /></FadeIn>}
             {GROUPS.map(({ category, title }) => {
-                const projects = PROJECTS.filter((project) => project.category === category);
-                const [first, ...rest] = projects;
-                const featured = category === "work" ? first : undefined;
-                const grid = featured ? rest : projects;
+                const projects = PROJECTS.filter((project) => project.category === category && project.slug !== FEATURED);
                 return (
                     <div key={category} className="flex flex-col gap-6">
                         <FadeIn><h3 className="eyebrow">{title}</h3></FadeIn>
-                        {featured && <FadeIn><FeaturedCard project={featured} /></FadeIn>}
                         <div className="grid grid-cols-2 gap-6 md:grid-cols-1">
-                            {grid.map((project) => (
+                            {projects.map((project) => (
                                 <FadeIn key={project.slug} className="h-full">
                                     <ProjectCard project={project} />
                                 </FadeIn>
