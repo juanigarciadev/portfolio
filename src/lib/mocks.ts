@@ -272,7 +272,7 @@ export const PROJECTS: Project[] = [
         name: "Talis",
         category: "personal",
         context: "Personal project",
-        description: "A suite of small, fast and open source desktop programs written in Rust. The first one, Talis Files, is a file explorer that replaces Windows Explorer, with tabs, previews, instant search and a launcher.",
+        description: "A suite of small, fast and open source desktop programs written in Rust. Talis Files is a file explorer that replaces Windows Explorer, and Talis Shot takes screenshots you can draw on.",
         technologies: [TECHNOLOGIES.RUST, TECHNOLOGIES.GPUI, TECHNOLOGIES.DIRECT3D, TECHNOLOGIES.WIN32],
         imageUrl: "/images/talis/home.jpg",
         repositoryUrl: "https://github.com/juanigarciadev/talis",
@@ -317,6 +317,20 @@ export const PROJECTS: Project[] = [
                     "Ready to use in 217 ms, against 315 to 327 ms.",
                     "Between 57 and 65 MB of memory, and an index of 1.3 million file names that answers in 5 to 45 ms.",
                 ],
+            },
+            {
+                title: "Talis Shot",
+                text: "Press Print Screen, choose an area and mark it up right there, without opening a window. It is drawn with Win32 and GDI+, so it appears at once and what you see is exactly what gets copied.",
+                bullets: [
+                    "Pencil, line, arrow, box, text, marker, and a solid cover for what must not be seen.",
+                    "Every button has a shortcut, and nothing is uploaded anywhere.",
+                ],
+                image: { src: "/images/talis/shot.jpg", alt: "Talis Shot: a selected area with an arrow, a box, text, a covered key and the toolbar" },
+            },
+            {
+                title: "Everything stays editable",
+                text: "What you placed can be selected to move, rotate, resize, recolor or delete it, and every change can be undone. Text has its own selection and a choice of fonts.",
+                image: { src: "/images/talis/shot-editing.jpg", alt: "Talis Shot editing a rotated text, with the row of fonts under the toolbar" },
             },
             {
                 title: "Why Talis",
