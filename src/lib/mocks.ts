@@ -291,6 +291,11 @@ export const PROJECTS: Project[] = [
                 image: { src: "/images/talis/icons.jpg", alt: "Talis Files in icon view, with thumbnails of images and program icons" },
             },
             {
+                title: "Where the space goes",
+                text: "Right click a drive or a folder to see what takes up the room: a list by size next to rings, one per level. It fills in while it scans, and you can dive into any slice.",
+                image: { src: "/images/talis/space.jpg", alt: "Talis Files disk usage view: folders sorted by size next to concentric rings" },
+            },
+            {
                 title: "Talis Launcher",
                 text: "A floating bar, opened with a global shortcut, to find programs and files from anywhere. It can also lock, sleep, restart or shut down the computer, and it lives next to the clock.",
             },
