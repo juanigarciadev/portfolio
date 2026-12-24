@@ -65,7 +65,8 @@ html {
 
 /* En pleno vuelo solo se ven las estrellas, el cohete y, al llegar, el hero. */
 main > :not(#top), body > header { transition: opacity 0.45s; }
-html[data-flying] main > :not(#top), html[data-flying] body > header { opacity: 0; }
+/* Con !important: las apariciones animadas dejan su opacidad en el propio elemento. */
+html[data-flying] main > :not(#top), html[data-flying] body > header { opacity: 0 !important; }
 
 /* Una estrella fugaz cruza la carta de tanto en tanto. */
 .sky .shooting { stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 0.25 2; stroke-dashoffset: 0.25; animation: shoot 11s 5s linear infinite; }

@@ -88,28 +88,31 @@ export default function ProjectPage({ params }: { params: Params }) {
     return (
         <main className="px-14 pb-24 pt-28 lg:px-6">
             <JsonLd data={structured} />
-            {/* Vuelve a este mismo proyecto en el catálogo. */}
-            <Link href={`/#p-${slug}`} className="group mb-6 inline-flex items-center gap-2 border border-line px-4 py-2 hover:border-mark hover:text-mark">
-                <ArrowLeft aria-hidden="true" className="size-4 transition-transform group-hover:-translate-x-1" />
-                Back
-            </Link>
+            {/* Como el hero en la home: es lo único que se ve al llegar con el cohete. */}
+            <div id="top">
+                {/* Vuelve a este mismo proyecto en el catálogo. */}
+                <Link href={`/#p-${slug}`} className="group mb-6 inline-flex items-center gap-2 border border-line px-4 py-2 hover:border-mark hover:text-mark">
+                    <ArrowLeft aria-hidden="true" className="size-4 transition-transform group-hover:-translate-x-1" />
+                    Back
+                </Link>
 
-            <div className="grid grid-cols-[1.2fr_1fr] items-center gap-10 lg:grid-cols-1">
-                <div className="rise flex flex-col items-start gap-6">
-                    <h1 className="text-[clamp(44px,6vw,92px)] leading-[0.98] tracking-tight">{name}</h1>
-                    <p className="max-w-[56ch] text-[21px] md:text-lg">{description}</p>
-                    <dl className="flex max-w-[60ch] flex-col gap-2 text-soft">
-                        <div><dt className="inline italic">Made for: </dt><dd className="inline">{context}</dd></div>
-                        <div className="flex flex-col gap-3"><dt className="italic">Built with</dt><dd><TechList technologies={technologies} className="text-ink" /></dd></div>
-                        {platforms && <div className="mt-2 flex flex-col gap-3"><dt className="italic">Support</dt><dd><TechList technologies={platforms} className="text-ink" /></dd></div>}
-                    </dl>
-                    <p className="flex flex-wrap gap-6">
-                        {websiteUrl && <a href={websiteUrl} target="_blank" rel="noopener noreferrer" className="link inline-flex items-center gap-2"><ExternalIcon />Open the live site</a>}
-                        {repositoryUrl && <a href={repositoryUrl} target="_blank" rel="noopener noreferrer" className="link inline-flex items-center gap-2"><SocialIcon title="GitHub" />See the code</a>}
-                    </p>
+                <div className="grid grid-cols-[1.2fr_1fr] items-center gap-10 lg:grid-cols-1">
+                    <div className="rise flex flex-col items-start gap-6">
+                        <h1 className="text-[clamp(44px,6vw,92px)] leading-[0.98] tracking-tight">{name}</h1>
+                        <p className="max-w-[56ch] text-[21px] md:text-lg">{description}</p>
+                        <dl className="flex max-w-[60ch] flex-col gap-2 text-soft">
+                            <div><dt className="inline italic">Made for: </dt><dd className="inline">{context}</dd></div>
+                            <div className="flex flex-col gap-3"><dt className="italic">Built with</dt><dd><TechList technologies={technologies} className="text-ink" /></dd></div>
+                            {platforms && <div className="mt-2 flex flex-col gap-3"><dt className="italic">Support</dt><dd><TechList technologies={platforms} className="text-ink" /></dd></div>}
+                        </dl>
+                        <p className="flex flex-wrap gap-6">
+                            {websiteUrl && <a href={websiteUrl} target="_blank" rel="noopener noreferrer" className="link inline-flex items-center gap-2"><ExternalIcon />Open the live site</a>}
+                            {repositoryUrl && <a href={repositoryUrl} target="_blank" rel="noopener noreferrer" className="link inline-flex items-center gap-2"><SocialIcon title="GitHub" />See the code</a>}
+                        </p>
+                    </div>
+                    {/* La zona del cielo donde está la estrella de este proyecto. */}
+                    <Sky active={slug} viewBox={`${star.x - 190} ${star.y - 190} 380 380`} className="sky-window aspect-square w-full max-w-[460px] justify-self-end lg:justify-self-center" />
                 </div>
-                {/* La zona del cielo donde está la estrella de este proyecto. */}
-                <Sky active={slug} viewBox={`${star.x - 190} ${star.y - 190} 380 380`} className="sky-window aspect-square w-full max-w-[460px] justify-self-end lg:justify-self-center" />
             </div>
 
             {imageUrl && (
