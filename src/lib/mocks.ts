@@ -4,7 +4,7 @@ import Css from "@/components/icons/Css";
 import Firebase from "@/components/icons/Firebase";
 import Github from "@/components/icons/Github";
 import Linkedin from "@/components/icons/Linkedin";
-import Mail from "@/components/icons/Mail";
+import { Mail } from "lucide-react";
 import NextJs from "@/components/icons/NextJs";
 import ReactJS from "@/components/icons/ReactJS";
 import Sass from "@/components/icons/Sass";
@@ -23,6 +23,8 @@ import Odoo from "@/components/icons/Odoo";
 import Framer from "@/components/icons/Framer";
 import Swiper from "@/components/icons/Swiper";
 import Rust from "@/components/icons/Rust";
+import Linux from "@/components/icons/Linux";
+import Windows from "@/components/icons/Windows";
 
 export type Technology = {
     name: string;
@@ -48,6 +50,12 @@ export type Project = {
     context: string;
     description: string;
     technologies: Technology[];
+    /** Una línea corta para el cielo y el catálogo. */
+    summary: string;
+    /** Posición y tamaño de la estrella en la carta (ver components/sky). */
+    star: { x: number; y: number; r: number };
+    /** Sistemas en los que corre; solo para programas de escritorio. */
+    platforms?: Technology[];
     imageUrl?: string;
     websiteUrl?: string;
     repositoryUrl?: string;
@@ -136,6 +144,8 @@ export const PROJECTS: Project[] = [
     // --- Grupo Broda ---
     {
         slug: "brodaverso",
+        summary: "Internal platform with single sign-on for every team",
+        star: { x: 150, y: -215, r: 17 },
         name: "Brodaverso",
         category: "work",
         context: "Grupo Broda",
@@ -203,6 +213,8 @@ export const PROJECTS: Project[] = [
     },
     {
         slug: "meal-management",
+        summary: "Food supply and production platform for a public hospital",
+        star: { x: 40, y: -330, r: 10 },
         name: "Meal Management Platform",
         category: "work",
         context: "Public tender",
@@ -221,6 +233,8 @@ export const PROJECTS: Project[] = [
     },
     {
         slug: "grupo-broda-website",
+        summary: "Company site with a hand-drawn globe",
+        star: { x: 255, y: -105, r: 11 },
         name: "Grupo Broda website",
         category: "work",
         context: "Grupo Broda",
@@ -254,6 +268,8 @@ export const PROJECTS: Project[] = [
     },
     {
         slug: "alma-chacras",
+        summary: "Website of a residential complex",
+        star: { x: 335, y: -215, r: 9 },
         name: "Alma Chacras",
         category: "work",
         context: "Grupo Broda",
@@ -269,63 +285,93 @@ export const PROJECTS: Project[] = [
     // --- Personal ---
     {
         slug: "talis",
+        summary: "Open source desktop programs written in Rust",
+        star: { x: -175, y: 130, r: 19 },
         name: "Talis",
         category: "personal",
         context: "Personal project",
-        description: "A suite of small, fast and open source desktop programs written in Rust. Talis Files is a file explorer that replaces Windows Explorer, and Talis Shot takes screenshots you can draw on.",
+        description: "A suite of small, fast and open source desktop programs written in Rust, for Windows and Linux: a file explorer, a clip recorder, notes and screenshots you can draw on, all with the same calm look.",
         technologies: [TECHNOLOGIES.RUST, TECHNOLOGIES.GPUI, TECHNOLOGIES.DIRECT3D, TECHNOLOGIES.WIN32],
+        platforms: [{ name: "Linux", icon: Linux }, { name: "Windows", icon: Windows }],
         imageUrl: "/images/talis/home.jpg",
         repositoryUrl: "https://github.com/juanigarciadev/talis",
         blocks: [
             {
-                text: "Talis Files is meant to replace Windows Explorer: it opens faster, uses less memory and looks after the details. The interface is drawn on the GPU with GPUI, follows one design system, and speaks English, or Spanish when Windows is in Spanish. You can [download the installer](https://github.com/juanigarciadev/talis/releases) from GitHub.",
+                text: "Talis is a suite of programs that share one look: the same colors, type and motion. No accounts, no ads and nothing sent anywhere. They are MIT licensed, speak English or Spanish, and run on Windows 10 and later and on Linux, where they are tried on KDE Plasma with Wayland.",
+                bullets: [
+                    "Talis Files, a file explorer to replace Windows Explorer.",
+                    "Talis Replay, to save what just happened on screen.",
+                    "Talis Notes, for notes kept as ordinary files.",
+                    "Talis Shot, for screenshots you can draw on.",
+                ],
             },
             {
-                title: "Everyday file work, without the waiting",
-                text: "Tabs, split view, favorites and drives, previews of images, PDF, Office documents, video and code, and ZIP, RAR, 7z and TAR archives that open like folders.",
+                title: "One program to get them all",
+                text: "Talis is also a small portable program that installs and updates the others. Every release is signed, the programs only install an update whose signature checks out, and an update that fails rolls back. You can [download it from GitHub](https://github.com/juanigarciadev/talis/releases).",
+            },
+            {
+                title: "Talis Files",
+                text: "It opens faster than Windows Explorer, uses little memory and looks after the details: tabs, split view, a preview panel, and archives that open like folders.",
                 bullets: [
                     "Copy and move in the background with progress and cancel; nothing is overwritten without asking.",
-                    "Instant search across the whole computer, with its own in-memory index of file names.",
-                    "Git status, color tags, OneDrive state and image conversion from the context menu.",
+                    "Instant search across the whole computer, and search inside text and Office files.",
+                    "A command palette, folder comparison, duplicate finder and encrypted folders.",
+                    "Git status, color tags, image conversion and sending files to a phone with a QR code.",
                 ],
                 image: { src: "/images/talis/icons.jpg", alt: "Talis Files in icon view, with thumbnails of images and program icons" },
             },
             {
                 title: "Where the space goes",
-                text: "Right click a drive or a folder to see what takes up the room: a list by size next to rings, one per level. It fills in while it scans, and you can dive into any slice.",
+                text: "Right click a drive or a folder to see what takes up the room: a list by size next to rings, one per level. Click to go into a folder and on the center to go up.",
                 image: { src: "/images/talis/space.jpg", alt: "Talis Files disk usage view: folders sorted by size next to concentric rings" },
             },
             {
                 title: "Talis Launcher",
-                text: "A floating bar, opened with a global shortcut, to find programs and files from anywhere. It can also lock, sleep, restart or shut down the computer, and it lives next to the clock.",
+                text: "A floating bar, opened with a global shortcut, to find programs, files and system settings from anywhere. It can also lock, sleep, restart or shut down the computer.",
+                image: { src: "/images/talis/launcher.jpg", alt: "Talis Launcher searching for fi: Firefox and other installed programs" },
             },
             {
                 title: "Made to be adjusted",
-                text: "The context menu, the toolbar and the keyboard shortcuts can be changed, and custom commands run your own programs with the selected files.",
+                text: "The context menu, the toolbar, the layout, the shortcuts and the colors can all be changed, and custom commands run your own programs with the selected files.",
                 image: { src: "/images/talis/settings.jpg", alt: "Settings screen of Talis Files with the context menu and toolbar editors" },
             },
             {
-                title: "Installing and updating",
-                text: "The program is its own installer, where you choose whether it becomes the default file explorer. It checks GitHub releases, verifies the SHA-256 of the download and updates itself.",
-                image: { src: "/images/talis/installer.jpg", alt: "Talis Files installer with its two options" },
+                title: "Installing",
+                text: "Each program is its own installer, where you choose its options, such as whether Talis Files becomes the default file explorer. On Linux there are also .deb, .rpm and AppImage packages.",
+                image: { src: "/images/talis/installer.jpg", alt: "Talis Files installer with its options" },
             },
             {
                 title: "Performance",
-                text: "Measured on Windows 10 with a Ryzen 5 5600G, against Windows Explorer:",
+                text: "Talis Files against Windows Explorer, on Windows 10 with a Ryzen 5 5600G:",
                 bullets: [
-                    "Window visible in about 125 ms, against 260 to 280 ms.",
-                    "Ready to use in 217 ms, against 315 to 327 ms.",
+                    "The window of a folder appears in 31 ms when kept running in the background, or 125 ms from scratch, against 279 ms.",
+                    "Copying 10,000 small files takes 1.9 s, against 15.5 s with Explorer's engine.",
                     "Between 57 and 65 MB of memory, and an index of 1.3 million file names that answers in 5 to 45 ms.",
                 ],
             },
             {
-                title: "Talis Shot",
-                text: "Press Print Screen, choose an area and mark it up right there, without opening a window. It is drawn with Win32 and GDI+, so it appears at once and what you see is exactly what gets copied.",
+                title: "Talis Replay",
+                text: "It keeps the last seconds in memory and saves them as a video with a shortcut, with the graphics card doing the encoding. PC sound, Discord and microphone stay on separate tracks, so you decide what is heard after saving the clip.",
                 bullets: [
-                    "Pencil, line, arrow, box, text, marker, and a solid cover for what must not be seen.",
+                    "A library to play, cut, rename and compress clips to fit in Discord.",
+                    "Longer recordings with pause, from any of your monitors.",
+                    "Measured on Linux: 0.3% of the processor and 120 MB of memory while it records.",
+                ],
+                image: { src: "/images/talis/replay.jpg", alt: "Talis Replay library with six clips, their length and size" },
+            },
+            {
+                title: "Talis Notes",
+                text: "Notes in markdown or plain text, kept as ordinary files in your documents, with no database and no format of its own. Search, tags, today's note, links between notes and a graph of them.",
+                image: { src: "/images/talis/notes.jpg", alt: "Talis Notes first screen with search, tags and recent notes" },
+            },
+            {
+                title: "Talis Shot",
+                text: "Press Print Screen, choose an area and mark it up right there, without opening a window. On Windows it is drawn with Win32 and GDI+, so what you see is exactly what gets copied.",
+                bullets: [
+                    "Pencil, line, arrow, box, ellipse, numbered circles, text, marker, pixelate and blur.",
                     "Every button has a shortcut, and nothing is uploaded anywhere.",
                 ],
-                image: { src: "/images/talis/shot.jpg", alt: "Talis Shot: a selected area with an arrow, a box, text, a covered key and the toolbar" },
+                image: { src: "/images/talis/shot.jpg", alt: "Talis Shot: a selected area with handwriting, an arrow, a box, numbered circles, a pixelated key and the toolbar" },
             },
             {
                 title: "Everything stays editable",
@@ -340,6 +386,8 @@ export const PROJECTS: Project[] = [
     },
     {
         slug: "miutn",
+        summary: "Tools for students of UTN Mendoza",
+        star: { x: -330, y: 215, r: 10 },
         name: "MiUTN",
         category: "personal",
         context: "Personal project",
@@ -384,6 +432,8 @@ export const PROJECTS: Project[] = [
     },
     {
         slug: "stickit",
+        summary: "Sticker maker for WhatsApp",
+        star: { x: -215, y: 290, r: 9 },
         name: "StickIt",
         category: "personal",
         context: "Personal project",
@@ -429,6 +479,8 @@ export const PROJECTS: Project[] = [
     },
     {
         slug: "BlossomUI",
+        summary: "Open source library of React components",
+        star: { x: -310, y: 35, r: 12 },
         name: "BlossomUI",
         category: "personal",
         context: "Personal project",
@@ -486,6 +538,8 @@ export const PROJECTS: Project[] = [
     },
     {
         slug: "impuestAR",
+        summary: "Calculator of Argentine taxes on foreign purchases",
+        star: { x: 55, y: 345, r: 9 },
         name: "impuestAR",
         category: "personal",
         context: "Personal project",
@@ -537,6 +591,8 @@ export const PROJECTS: Project[] = [
     },
     {
         slug: "CodeSprout",
+        summary: "Demo programming academy",
+        star: { x: -60, y: 245, r: 10 },
         name: "CodeSprout",
         category: "personal",
         context: "Personal project",

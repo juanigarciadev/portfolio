@@ -2,90 +2,157 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
-}
-
-* {
-  font-family: 'TTInterphases', sans-serif;
-}
-
-@font-face {
-  font-family: 'Nohemi';
-  src: url('../../public/fonts/Nohemi-Regular.woff') format('woff');
-  font-display: swap;
-  font-weight: normal;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: 'Nohemi-Medium';
-  src: url('../../public/fonts/Nohemi-Medium.woff') format('woff');
-  font-display: swap;
-  font-weight: normal;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: 'TTInterphases';
-  src: url('../../public/fonts/TTInterphasesProTrlVariable.woff2') format('woff2');
-  font-display: swap;
-  font-weight: normal;
-  font-style: normal;
-}
-
-.title {
-  font-family: 'Nohemi', sans-serif;
-  font-weight: 500;
-}
-
-.heroTitle {
-  font-family: 'Nohemi-Medium', sans-serif;
-}
-
-.anchorText {
-  @apply text-lg inline-flex gap-2 px-8 py-2 cursor-pointer hover:bg-neutral-300 hover:bg-opacity-10 hover:rounded transition-all select-none md:px-4 md:py-0 md:hover:bg-transparent
-}
-
-.container-page {
-  @apply mx-auto w-full max-w-6xl px-8 md:px-4
-}
-
-.eyebrow {
-  @apply inline-flex items-center gap-3 text-xs uppercase tracking-widest text-neutral-300
-}
-
-.eyebrow::before {
-  content: '';
-  @apply h-px w-8 bg-corporative
-}
-
 html {
   scroll-behavior: smooth;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
+::selection {
+  background: var(--mark);
+  color: var(--night);
+}
+
+:focus-visible {
+  outline: 2px solid var(--mark);
+  outline-offset: 4px;
+}
+
+@layer base {
+  h1, h2, h3 {
+    font-family: var(--font-display), Georgia, serif;
   }
 }
 
-body {
-  color: rgb(var(--foreground-rgb));
-  background: linear-gradient(
-      to bottom,
-      transparent,
-      rgb(var(--background-end-rgb))
-    )
-    rgb(var(--background-start-rgb));
-}
+@layer components {
+  .link {
+    @apply underline decoration-1 underline-offset-4 hover:text-mark;
+  }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+  .section {
+    @apply grid scroll-mt-20 grid-cols-[38%_1fr] gap-16 border-t border-line mx-14 py-24 lg:mx-6 lg:grid-cols-1 lg:gap-8 lg:py-16;
+  }
+
+  .section-title {
+    @apply flex items-center gap-4 self-start text-5xl md:text-4xl;
+  }
+
+  /* Old Standard dibuja las letras por encima del centro de su caja: se suben los iconos para acompañarlas. */
+  .icon-align > svg, .icon-align > img, .icon-align > span:first-child:has(> svg), .section-title > svg {
+    position: relative;
+    top: -0.12em;
   }
 }
+
+/* ---- Carta del cielo ---- */
+.sky { overflow: hidden; font-family: var(--font-display), Georgia, serif; }
+.sky-turn { transition: transform 1.2s cubic-bezier(0.6, 0, 0.2, 1); }
+.sky-window { -webkit-mask-image: radial-gradient(circle, #000 55%, transparent 72%); mask-image: radial-gradient(circle, #000 55%, transparent 72%); }
+.sky .milk { fill: none; stroke: #6f87b8; stroke-linecap: round; }
+.sky .grid-line { fill: none; stroke: var(--ink); stroke-width: 0.6; opacity: 0.22; }
+.sky .rim { fill: none; stroke: var(--ink); opacity: 0.45; }
+.sky .hour { font-size: 13px; fill: var(--soft); }
+.sky .real { fill: var(--ink); animation: twinkle ease-in-out infinite; }
+.sky .real-name { font-size: 13px; font-style: italic; fill: var(--soft); }
+.sky .figure { stroke: var(--ink); stroke-width: 0.8; opacity: 0.55; }
+.sky .route { stroke: var(--mark); stroke-width: 1.4; stroke-dasharray: 1 1; transition: opacity 0.4s, stroke-width 0.4s; }
+.sky .route.lit { stroke-width: 2.2; }
+.sky .route.dim { opacity: 0.25; }
+.sky .project path { fill: var(--mark); transform-box: fill-box; transform-origin: center; transition: transform 0.25s; }
+.sky .project text { font-size: 18px; fill: var(--ink); paint-order: stroke; stroke: var(--night); stroke-width: 3px; stroke-linejoin: round; }
+.sky .project:hover path, .sky .project:focus-visible path, .sky .project.on path { transform: scale(1.45); }
+.sky .project:hover text, .sky .project.on text { fill: var(--mark); }
+
+.sky .active-name { font-size: 38px; fill: var(--mark); paint-order: stroke; stroke: var(--night); stroke-width: 3px; stroke-linejoin: round; animation: appear 0.5s 0.4s backwards; }
+
+/* En pleno vuelo solo se ven las estrellas, el cohete y, al llegar, el hero. */
+main > :not(#top), body > header { transition: opacity 0.45s; }
+html[data-flying] main > :not(#top), html[data-flying] body > header { opacity: 0; }
+
+/* Una estrella fugaz cruza la carta de tanto en tanto. */
+.sky .shooting { stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 0.25 2; stroke-dashoffset: 0.25; animation: shoot 11s 5s linear infinite; }
+
+/* Entrada de la carta del home. */
+.sky-intro { animation: settle 2.2s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+.sky-intro .draw { stroke-dasharray: 1 1; animation: draw 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+.sky-intro .route { animation-duration: 0.5s; }
+.sky-intro .milk { animation: appear 1.6s 0.9s backwards; }
+.sky-intro .fade { animation: appear 0.6s backwards; }
+.sky-intro .pop { transform-box: fill-box; transform-origin: center; animation: pop 0.7s cubic-bezier(0.3, 1.6, 0.5, 1) backwards; }
+
+@media (max-width: 1023px) {
+  .sky .project text { font-size: 28px; }
+  .sky .real-name, .sky .hour { font-size: 21px; }
+}
+
+/* ---- Escena del pie ---- */
+.scene, .rocket { fill: none; stroke: var(--ink); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.scene .solid { fill: var(--night); }
+.scene .thin { stroke-width: 0.7; opacity: 0.6; }
+
+/* Cordillera: cada plano tapa al de atrás y es más claro cuanto más cerca. */
+.landscape path { vector-effect: non-scaling-stroke; }
+.landscape .mass { fill: var(--night); stroke: none; }
+.landscape .crest { stroke-width: 1.1; }
+.landscape .hatch { stroke-width: 0.7; }
+.landscape .snow { fill: #dfe5f5; stroke: none; }
+.landscape .far { opacity: 0.38; }
+.landscape .spur { stroke-width: 0.8; opacity: 0.65; }
+.landscape .snow-shade { stroke: var(--night); stroke-width: 0.9; opacity: 0.55; }
+.landscape .main .hatch { opacity: 0.6; }
+.landscape .main .snow { opacity: 0.9; }
+.landscape .hills .hatch { opacity: 0.4; }
+.landscape .hills .crest { opacity: 0.7; }
+.rocket .hull { fill: var(--night); }
+.rocket { overflow: visible; }
+.rocket .flame { stroke: var(--mark); opacity: 0; transform-origin: 24px 88px; }
+.rocket-pad.arriving .rocket .flame, .rocket-pad.ignition .rocket .flame, .launching .rocket .flame { opacity: 1; animation: flicker 0.12s ease-in-out infinite alternate; }
+.rocket .sparks path { stroke: var(--mark); stroke-dasharray: 3 14; opacity: 0; }
+
+/* Al pasar el mouse solo chispea; con el clic chispea más rápido. */
+.rocket-pad.docked:hover .sparks path, .rocket-pad.docked:focus-visible .sparks path, .rocket-pad.ignition .sparks path { animation: spark 0.5s linear infinite; }
+.rocket-pad.ignition .sparks path { animation-duration: 0.22s; }
+.sparks path:nth-child(2) { animation-delay: 0.13s !important; }
+.sparks path:nth-child(3) { animation-delay: 0.31s !important; }
+.sparks path:nth-child(4) { animation-delay: 0.07s !important; }
+.sparks path:nth-child(5) { animation-delay: 0.22s !important; }
+.sparks path:nth-child(6) { animation-delay: 0.39s !important; }
+
+/* Los brazos esperan abiertos y se cierran sobre el cohete. */
+.arm { transition: transform 0.8s cubic-bezier(0.5, 0, 0.2, 1); }
+.arm-back { transform: rotate(-14deg); opacity: 0.55; }
+.arm-front { transform: rotate(14deg); }
+.rocket-pad.closed .arm { transform: none; }
+
+.scene-camera.shaking { animation: shake 0.16s linear infinite; }
+
+.satellite { animation: drift 14s ease-in-out infinite alternate; }
+.twinkle { animation: twinkle 3.6s ease-in-out infinite; }
+
+@keyframes spark { 0% { opacity: 1; stroke-dashoffset: 3; } 70% { opacity: 1; } 100% { opacity: 0; stroke-dashoffset: -14; } }
+@keyframes shake { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(-3px, 2px); } 50% { transform: translate(2px, -2px); } 75% { transform: translate(-1px, -3px); } }
+@keyframes flicker { to { transform: scale(0.85, 1.35); } }
+@keyframes drift { from { transform: translate(-60px, 8px) rotate(-6deg); } to { transform: translate(60px, -8px) rotate(5deg); } }
+
+.rise { animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+.appear { animation: appear 0.7s backwards; }
+
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes appear { from { opacity: 0; } }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+@keyframes settle { from { opacity: 0; transform: rotate(-40deg) scale(0.94); } }
+@keyframes pop { from { transform: scale(0) rotate(-90deg); } }
+@keyframes shoot { 0% { stroke-dashoffset: 0.25; } 8%, 100% { stroke-dashoffset: -1; } }
+@keyframes twinkle { 50% { opacity: 0.35; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Al pasar de proyecto, una página sale y la otra entra por el lado contrario. */
+html[data-turn="next"] { --turn: 1; }
+html[data-turn="previous"] { --turn: -1; }
+body > header { view-transition-name: site-header; }
+html[data-turn]::view-transition-old(root) { animation: turn-out 0.28s ease-in both; }
+html[data-turn]::view-transition-new(root) { animation: turn-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) 0.18s both; }
+@keyframes turn-out { to { opacity: 0; transform: translateX(calc(var(--turn) * -90px)); } }
+@keyframes turn-in { from { opacity: 0; transform: translateX(calc(var(--turn) * 90px)); } }

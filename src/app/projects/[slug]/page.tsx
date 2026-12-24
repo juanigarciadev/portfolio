@@ -2,10 +2,14 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Fragment } from "react";
-import ArrowLeft from "@/components/icons/ArrowLeft";
-import { FadeIn } from "@/components/custom/FadeIn";
-import { TechIcon } from "@/components/custom/TechIcon";
+import { ArrowLeft } from "lucide-react";
+import { Reveal } from "@/components/custom/Reveal";
+import { JsonLd } from "@/components/custom/JsonLd";
+import { SITE } from "@/lib/site";
+import { ProjectNav } from "@/components/custom/ProjectNav";
 import { ZoomableImage } from "@/components/custom/ZoomableImage";
+import { Sky } from "@/components/sky/Sky";
+import { ExternalIcon, SocialIcon, Star, TechList } from "@/components/custom/Ornaments";
 import { PROJECTS, getProject } from "@/lib/mocks";
 
 type Params = { slug: string };
@@ -17,14 +21,15 @@ export function generateStaticParams(): Params[] {
 export function generateMetadata({ params }: { params: Params }): Metadata {
     const project = getProject(params.slug);
     if (!project) return {};
+    const { slug, name, description, imageUrl } = project;
+    const url = `/projects/${slug}`;
+    const images = [imageUrl ?? "/opengraph-image.png"];
     return {
-        title: `${project.name} | juanigarciadev`,
-        description: project.description,
-        openGraph: {
-            title: project.name,
-            description: project.description,
-            images: project.imageUrl ? [project.imageUrl] : undefined,
-        },
+        title: name,
+        description,
+        alternates: { canonical: url },
+        openGraph: { title: name, description, url, images, type: "article", siteName: SITE.name, locale: "en_US" },
+        twitter: { card: "summary_large_image", title: name, description, images },
     };
 }
 
@@ -33,109 +38,112 @@ const renderText = (text: string) =>
     text.split(/(\[[^\]]+\]\([^)]+\))/g).map((part, i) => {
         const match = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
         if (!match) return <Fragment key={i}>{part}</Fragment>;
-        return (
-            <a key={i} href={match[2]} target="_blank" rel="noopener noreferrer" className="text-corporative font-semibold cursor-pointer hover:underline">
-                {match[1]}
-            </a>
-        );
+        return <a key={i} href={match[2]} target="_blank" rel="noopener noreferrer" className="link">{match[1]}</a>;
     });
 
-const BrowserFrame = ({ children }: { children: React.ReactNode }) => (
-    <div className="overflow-hidden rounded-2xl border border-cardBorder bg-light shadow-[0_30px_80px_-20px_rgba(0,0,0,0.8)]">
-        <div className="flex items-center gap-2 border-b border-cardBorder bg-main px-4 py-3">
-            <span className="size-2.5 rounded-full bg-neutral-700" />
-            <span className="size-2.5 rounded-full bg-neutral-700" />
-            <span className="size-2.5 rounded-full bg-neutral-700" />
-        </div>
-        {children}
+const Figure = ({ src, alt, className = "w-full" }: { src: string; alt: string; className?: string }) => (
+    <div className="border border-line">
+        <ZoomableImage src={src} alt={alt} className={className} />
     </div>
 );
-
-const ImagePlaceholder = ({ label }: { label: string }) => (
-    <div className="flex h-96 w-full flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-cardBorder bg-light text-center text-neutral-300">
-        <span className="text-xs tracking-widest uppercase">Image pending</span>
-        <span>{label}</span>
-    </div>
-);
-
-const secondaryButton = "inline-flex items-center gap-2 rounded-full border border-cardBorder bg-black px-8 py-2.5 font-semibold transition-all hover:border-corporative hover:bg-light";
-const primaryButton = "inline-flex items-center gap-2 rounded-full border border-cardBorder bg-corporative px-8 py-2.5 font-semibold text-corporativeDark transition-all hover:bg-corporativeDark hover:text-corporativeLight";
 
 export default function ProjectPage({ params }: { params: Params }) {
     const project = getProject(params.slug);
     if (!project) notFound();
 
-    const { name, context, description, technologies, imageUrl, websiteUrl, repositoryUrl, blocks } = project;
-    const hasBlockImages = blocks.some((block) => block.image || block.placeholder);
-    const hasBlockTitles = blocks.some((block) => block.title);
+    const { slug, name, context, description, technologies, platforms, imageUrl, websiteUrl, repositoryUrl, blocks, star, category } = project;
+    const siblings = PROJECTS.filter((other) => other.category === category);
+    const sibling = (step: number) => {
+        const { slug, name } = siblings[(siblings.indexOf(project) + step + siblings.length) % siblings.length];
+        return { slug, name };
+    };
+    const previous = sibling(-1);
+    const next = sibling(1);
+
+    const url = `${SITE.url}/projects/${slug}`;
+    const structured = {
+        "@graph": [
+            {
+                "@type": repositoryUrl ? "SoftwareSourceCode" : "CreativeWork",
+                name,
+                description,
+                url,
+                inLanguage: "en",
+                image: imageUrl && `${SITE.url}${imageUrl}`,
+                keywords: technologies.map((tech) => tech.name).join(", "),
+                codeRepository: repositoryUrl,
+                sameAs: websiteUrl,
+                author: { "@type": "Person", "@id": `${SITE.url}/#person`, name: SITE.fullName, url: SITE.url },
+            },
+            {
+                "@type": "BreadcrumbList",
+                itemListElement: [
+                    { "@type": "ListItem", position: 1, name: SITE.name, item: SITE.url },
+                    { "@type": "ListItem", position: 2, name, item: url },
+                ],
+            },
+        ],
+    };
 
     return (
-        <main className="container-page flex flex-col gap-12 pb-24 pt-32 md:pt-28">
-            <FadeIn y="0px" className="flex flex-col gap-8">
-                <Link href="/#work" className="inline-flex w-fit items-center gap-2 rounded-full border border-cardBorder px-5 py-2 text-sm transition-all hover:border-corporative hover:bg-light">
-                    <ArrowLeft className="size-4" />All projects
-                </Link>
-                <div className="flex flex-col gap-5">
-                    <span className="eyebrow">{context}</span>
-                    <h1 className="title text-7xl font-semibold tracking-wide text-corporative md:text-5xl">{name}</h1>
-                    <p className="max-w-3xl text-xl text-neutral-300">{description}</p>
-                    {(repositoryUrl || websiteUrl) && (
-                        <div className="flex flex-wrap gap-3 pt-2">
-                            {websiteUrl && <a href={websiteUrl} target="_blank" rel="noopener noreferrer" className={primaryButton}>Open Live Site<ArrowLeft className="rotate-[135deg] fill-[#2a1e50]" /></a>}
-                            {repositoryUrl && <a href={repositoryUrl} target="_blank" rel="noopener noreferrer" className={secondaryButton}>Visit Repository</a>}
-                        </div>
-                    )}
+        <main className="px-14 pb-24 pt-28 lg:px-6">
+            <JsonLd data={structured} />
+            {/* Vuelve a este mismo proyecto en el catálogo. */}
+            <Link href={`/#p-${slug}`} className="group mb-6 inline-flex items-center gap-2 border border-line px-4 py-2 hover:border-mark hover:text-mark">
+                <ArrowLeft aria-hidden="true" className="size-4 transition-transform group-hover:-translate-x-1" />
+                Back
+            </Link>
+
+            <div className="grid grid-cols-[1.2fr_1fr] items-center gap-10 lg:grid-cols-1">
+                <div className="rise flex flex-col items-start gap-6">
+                    <h1 className="text-[clamp(44px,6vw,92px)] leading-[0.98] tracking-tight">{name}</h1>
+                    <p className="max-w-[56ch] text-[21px] md:text-lg">{description}</p>
+                    <dl className="flex max-w-[60ch] flex-col gap-2 text-soft">
+                        <div><dt className="inline italic">Made for: </dt><dd className="inline">{context}</dd></div>
+                        <div className="flex flex-col gap-3"><dt className="italic">Built with</dt><dd><TechList technologies={technologies} className="text-ink" /></dd></div>
+                        {platforms && <div className="mt-2 flex flex-col gap-3"><dt className="italic">Support</dt><dd><TechList technologies={platforms} className="text-ink" /></dd></div>}
+                    </dl>
+                    <p className="flex flex-wrap gap-6">
+                        {websiteUrl && <a href={websiteUrl} target="_blank" rel="noopener noreferrer" className="link inline-flex items-center gap-2"><ExternalIcon />Open the live site</a>}
+                        {repositoryUrl && <a href={repositoryUrl} target="_blank" rel="noopener noreferrer" className="link inline-flex items-center gap-2"><SocialIcon title="GitHub" />See the code</a>}
+                    </p>
                 </div>
-            </FadeIn>
+                {/* La zona del cielo donde está la estrella de este proyecto. */}
+                <Sky active={slug} viewBox={`${star.x - 190} ${star.y - 190} 380 380`} className="sky-window aspect-square w-full max-w-[460px] justify-self-end lg:justify-self-center" />
+            </div>
 
-            <FadeIn>
-                {imageUrl ? (
-                    <BrowserFrame>
-                        <ZoomableImage src={imageUrl} alt={`${name} preview`} className="max-h-[36rem] w-full object-cover object-top" />
-                    </BrowserFrame>
-                ) : (
-                    <ImagePlaceholder label={`${name} preview`} />
-                )}
-            </FadeIn>
+            {imageUrl && (
+                <Reveal className="mx-auto mt-16 max-w-[860px]">
+                    <Figure src={imageUrl} alt={`${name} preview`} className="max-h-[56vh] w-full object-cover object-top" />
+                </Reveal>
+            )}
 
-            <div className="grid grid-cols-[1fr_280px] gap-16 lg:grid-cols-1 lg:gap-12">
-                <section className={`flex flex-col ${hasBlockImages ? "gap-16" : hasBlockTitles ? "gap-12" : "gap-6"}`}>
-                    {blocks.map(({ title, text, bullets, image, placeholder }, i) => (
-                        <FadeIn key={i} className={`flex flex-col ${image || placeholder ? "gap-10" : "gap-6"}`}>
-                            <div className="flex flex-col gap-4">
-                                {title && <h2 className="title text-3xl font-semibold tracking-wide text-corporative md:text-2xl">{title}</h2>}
-                                <p className="text-lg leading-relaxed text-neutral-200">{renderText(text)}</p>
+            <div className="mt-8">
+                {blocks.map(({ title, text, bullets, image, placeholder }, i) => (
+                    <Reveal key={i} className="border-b border-line py-16 md:py-10">
+                        <div className="grid grid-cols-[1fr_2fr] gap-10 lg:grid-cols-1 lg:gap-4">
+                            {title ? <h2 className="text-3xl leading-tight">{title}</h2> : <span className="lg:hidden" />}
+                            <div className="flex max-w-[66ch] flex-col gap-4">
+                                <p>{renderText(text)}</p>
                                 {bullets && (
-                                    <ul className="flex list-disc flex-col gap-2 pl-6 text-lg text-neutral-300 marker:text-corporative">
-                                        {bullets.map((bullet, j) => <li key={j}>{renderText(bullet)}</li>)}
+                                    <ul className="flex flex-col gap-2 text-soft">
+                                        {bullets.map((bullet, j) => <li key={j} className="flex gap-3"><Star className="mt-[6px] size-3" /><span>{renderText(bullet)}</span></li>)}
                                     </ul>
                                 )}
                             </div>
-                            {!image && placeholder && <ImagePlaceholder label={placeholder} />}
-                            {image && (
-                                <BrowserFrame>
-                                    <ZoomableImage src={image.src} alt={image.alt} className="w-full" />
-                                </BrowserFrame>
-                            )}
-                        </FadeIn>
-                    ))}
-                </section>
-
-                <aside className="flex flex-col gap-6 self-start lg:order-first lg:static sticky top-28">
-                    <div className="flex flex-col gap-3 rounded-2xl border border-cardBorder bg-light p-6">
-                        <span className="eyebrow">Context</span>
-                        <span className="text-lg">{context}</span>
-                    </div>
-                    <div className="flex flex-col gap-4 rounded-2xl border border-cardBorder bg-light p-6">
-                        <span className="eyebrow">Stack</span>
-                        <div className="flex flex-wrap gap-2">
-                            {technologies.map((technology) => (
-                                <TechIcon key={technology.name} technology={technology} size="md" />
-                            ))}
                         </div>
-                    </div>
-                </aside>
+                        {image && (
+                            <div className="mt-10 grid grid-cols-[1fr_2fr] gap-10 lg:grid-cols-1">
+                                <span className="lg:hidden" />
+                                <div className="max-w-[720px]"><Figure src={image.src} alt={image.alt} /></div>
+                            </div>
+                        )}
+                        {!image && placeholder && <p className="mt-10 border border-dashed border-line p-16 text-center italic text-soft">{placeholder}</p>}
+                    </Reveal>
+                ))}
             </div>
+
+            <ProjectNav current={slug} previous={previous} next={next} />
         </main>
     );
 }

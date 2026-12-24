@@ -5,35 +5,16 @@ const config: Config = {
     content: ["./src/pages/**/*.{js,ts,jsx,tsx,mdx}", "./src/components/**/*.{js,ts,jsx,tsx,mdx}", "./src/app/**/*.{js,ts,jsx,tsx,mdx}"],
     theme: {
         extend: {
+            fontFamily: {
+                display: ["var(--font-display)", "Georgia", "serif"],
+                text: ["var(--font-text)", "system-ui", "sans-serif"],
+            },
             colors: {
-                corporative: "#A78BFA",
-            },
-            textColor: {
-                corporative: "#A78BFA",
-                corporativeDark: "#2a1e50",
-                corporativeLight: "#e4dbff",
-            },
-            backgroundColor: {
-                main: "#000319",
-                light: "#080C29",
-                corporative: "#A78BFA",
-                corporativeDark: "#7b62c9",
-            },
-            borderColor: {
-                cardBorder: "#1a246d",
-            },
-            animation: {
-                aurora: "aurora 60s linear infinite",
-            },
-            keyframes: {
-                aurora: {
-                    from: {
-                        backgroundPosition: "50% 50%, 50% 50%",
-                    },
-                    to: {
-                        backgroundPosition: "350% 50%, 350% 50%",
-                    },
-                },
+                night: "#000000",
+                ink: "#eceef2",
+                soft: "#9298a6",
+                mark: "#8ea6ff",
+                line: "#eceef229",
             },
 			screens: {
 				"2xl": { max: "1535px" },

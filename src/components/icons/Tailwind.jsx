@@ -5,8 +5,8 @@ const Tailwind = (props) => {
         <svg {...props} viewBox="0 0 256 154" width="256" height="154" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid">
             <defs>
                 <linearGradient x1="-2.778%" y1="32%" x2="100%" y2="67.556%" id="gradient">
-                    <stop stop-color="#2298BD" offset="0%"></stop>
-                    <stop stop-color="#0ED7B5" offset="100%"></stop>
+                    <stop stopColor="#2298BD" offset="0%"></stop>
+                    <stop stopColor="#0ED7B5" offset="100%"></stop>
                 </linearGradient>
             </defs>
             <path

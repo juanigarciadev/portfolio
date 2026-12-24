@@ -1,4 +1,5 @@
 "use client"
+import { Maximize2, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
@@ -39,13 +40,8 @@ export const ZoomableImage = ({ src, alt, className }: ZoomableImageProps) => {
                 className="group relative block w-full cursor-zoom-in"
             >
                 <img src={src} alt={alt} loading="lazy" decoding="async" className={className} />
-                <span className="pointer-events-none absolute right-3 top-3 flex size-9 items-center justify-center rounded-full border border-cardBorder bg-main/80 opacity-0 backdrop-blur transition-opacity duration-200 group-hover:opacity-100 md:opacity-100">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                        <path d="M15 3h6v6" />
-                        <path d="M9 21H3v-6" />
-                        <path d="m21 3-7 7" />
-                        <path d="m3 21 7-7" />
-                    </svg>
+                <span className="pointer-events-none absolute right-3 top-3 flex size-9 items-center justify-center rounded-full border border-line bg-night/80 opacity-0 backdrop-blur transition-opacity duration-200 group-hover:opacity-100 md:opacity-100">
+                    <Maximize2 aria-hidden="true" className="size-[18px] text-white" />
                 </span>
             </button>
             {mounted &&
@@ -71,18 +67,15 @@ export const ZoomableImage = ({ src, alt, className }: ZoomableImageProps) => {
                                     animate={{ scale: 1 }}
                                     exit={{ scale: 0.95 }}
                                     transition={{ duration: 0.2 }}
-                                    className="max-h-[92vh] max-w-[96vw] cursor-default rounded-2xl object-contain shadow-2xl"
+                                    className="max-h-[92vh] max-w-[96vw] cursor-default object-contain shadow-2xl"
                                 />
                                 <button
                                     type="button"
                                     onClick={() => setOpen(false)}
                                     aria-label="Close image"
-                                    className="absolute right-5 top-5 flex size-11 items-center justify-center rounded-full border border-cardBorder bg-main/80 transition-colors hover:border-corporative md:right-3 md:top-3"
+                                    className="absolute right-5 top-5 flex size-11 items-center justify-center rounded-full border border-line bg-night/80 transition-colors hover:border-mark md:right-3 md:top-3"
                                 >
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                                        <path d="M18 6 6 18" />
-                                        <path d="m6 6 12 12" />
-                                    </svg>
+                                    <X aria-hidden="true" className="size-5 text-white" />
                                 </button>
                             </motion.div>
                         )}

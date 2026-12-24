@@ -5,13 +5,13 @@ const Vite = (props) => {
         <svg {...props} viewBox="0 0 256 257" width="256" height="257" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid">
             <defs>
                 <linearGradient x1="-.828%" y1="7.652%" x2="57.636%" y2="78.411%" id="a">
-                    <stop stop-color="#41D1FF" offset="0%" />
-                    <stop stop-color="#BD34FE" offset="100%" />
+                    <stop stopColor="#41D1FF" offset="0%" />
+                    <stop stopColor="#BD34FE" offset="100%" />
                 </linearGradient>
                 <linearGradient x1="43.376%" y1="2.242%" x2="50.316%" y2="89.03%" id="b">
-                    <stop stop-color="#FFEA83" offset="0%" />
-                    <stop stop-color="#FFDD35" offset="8.333%" />
-                    <stop stop-color="#FFA800" offset="100%" />
+                    <stop stopColor="#FFEA83" offset="0%" />
+                    <stop stopColor="#FFDD35" offset="8.333%" />
+                    <stop stopColor="#FFA800" offset="100%" />
                 </linearGradient>
             </defs>
             <path d="M255.153 37.938 134.897 252.976c-2.483 4.44-8.862 4.466-11.382.048L.875 37.958c-2.746-4.814 1.371-10.646 6.827-9.67l120.385 21.517a6.537 6.537 0 0 0 2.322-.004l117.867-21.483c5.438-.991 9.574 4.796 6.877 9.62Z" fill="url(#a)" />
