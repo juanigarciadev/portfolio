@@ -46,7 +46,7 @@ const Hero = () => {
         <section id="top" className="grid min-h-screen grid-cols-[minmax(300px,34%)_1fr] lg:grid-cols-1">
             <div className="flex flex-col pb-10 pl-14 pt-24 lg:px-6 lg:pb-0">
                 <h1 className="rise text-[clamp(48px,6.4vw,100px)] leading-[0.94] tracking-tight">Juani<br />García</h1>
-                <p className="rise mt-7 max-w-[34ch] text-[19px]" style={{ animationDelay: "340ms" }}>Developer in Argentina. I build web platforms that people enjoy using.</p>
+                <p className="rise mt-7 max-w-[34ch] text-[19px]" style={{ animationDelay: "340ms" }}>Developer in Argentina. I build software that people enjoy using.</p>
                 {/* En pantallas angostas pasan a ser botones: uno principal y tres iguales. */}
                 <p className="rise mt-6 flex flex-wrap gap-x-4 gap-y-3 md:mb-5 md:grid md:grid-cols-3 md:gap-2" style={{ animationDelay: "480ms" }}>
                     <Link href="#work" className={cn(ACTION, "md:col-span-3 md:border-mark")}><Star />All projects</Link>
